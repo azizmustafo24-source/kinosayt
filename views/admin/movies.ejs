@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Kinolar | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<h3>Admin Panel</h3>
+<a href="/admin">🏠 Bosh sahifa</a>
+<a href="/admin/movies" class="active">🎬 Kinolar</a>
+<a href="/admin/movies/add">➕ Kino qo'shish</a>
+<a href="/admin/users">👥 Foydalanuvchilar</a>
+<a href="/">🌐 Saytga qaytish</a>
+</aside>
+<div class="admin-content">
+<a href="/admin/movies/add" class="btn-add">➕ Yangi kino qo'shish</a>
+<table class="admin-table">
+<thead><tr><th>Nomi</th><th>Kategoriya</th><th>Yil</th><th>Reyting</th><th>Ko'rishlar</th><th>Amallar</th></tr></thead>
+<tbody>
+<% movies.forEach(movie => { %>
+<tr>
+<td><%= movie.title %></td>
+<td><%= movie.category %></td>
+<td><%= movie.year || '-' %></td>
+<td><%= movie.rating || '-' %></td>
+<td><%= movie.views %></td>
+<td>
+<a href="/admin/movies/edit/<%= movie._id %>" class="btn-edit">Tahrirlash</a>
+<form method="POST" action="/admin/movies/delete/<%= movie._id %>" style="display:inline">
+<button type="submit" class="btn-delete" onclick="return confirm('O\'chirishni tasdiqlaysizmi?')">O'chirish</button>
+</form>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+<% if (totalPages > 1) { %>
+<div class="pagination">
+<% if (currentPage > 1) { %><a href="?page=<%= currentPage - 1 %>">← Oldingi</a><% } %>
+<% for (let i = 1; i <= totalPages; i++) { %>
+<% if (i === currentPage) { %><span class="active"><%= i %></span><% } else { %><a href="?page=<%= i %>"><%= i %></a><% } %>
+<% } %>
+<% if (currentPage < totalPages) { %><a href="?page=<%= currentPage + 1 %>">Keyingi →</a><% } %>
+</div>
+<% } %>
+</div>
+</div>
+</body>
+</html>

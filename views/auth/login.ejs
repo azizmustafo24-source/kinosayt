@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirish | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+<%- include('../partials/navbar') %>
+<div class="main-content">
+<div class="auth-page">
+<div class="auth-box">
+<h2>Kirish</h2>
+<% if (error) { %><div class="error-msg"><%= error %></div><% } %>
+<form method="POST" action="/auth/login">
+<div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="email@example.com"></div>
+<div class="form-group"><label>Parol</label><input type="password" name="password" required placeholder="••••••••"></div>
+<button type="submit" class="btn-primary">Kirish</button>
+</form>
+<div class="auth-link">Hisobingiz yo'qmi? <a href="/auth/register">Ro'yxatdan o'ting</a></div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

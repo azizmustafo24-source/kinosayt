@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+<%- include('partials/navbar') %>
+<div class="main-content">
+<div class="search-page">
+<h1>"<span><%= query %></span>" bo'yicha natijalar</h1>
+<div class="movies-grid">
+<% movies.forEach(movie => { %><%- include('partials/movie-card', { movie }) %><% }) %>
+<% if (movies.length === 0) { %><p class="empty-msg">Hech narsa topilmadi</p><% } %>
+</div>
+</div>
+<%- include('partials/footer') %>
+</div>
+</div>
+</body>
+</html>

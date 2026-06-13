@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ro'yxatdan o'tish | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+<%- include('../partials/navbar') %>
+<div class="main-content">
+<div class="auth-page">
+<div class="auth-box">
+<h2>Ro'yxatdan o'tish</h2>
+<% if (error) { %><div class="error-msg"><%= error %></div><% } %>
+<form method="POST" action="/auth/register">
+<div class="form-group"><label>Username</label><input type="text" name="username" required placeholder="username"></div>
+<div class="form-group"><label>Email</label><input type="email" name="email" required placeholder="email@example.com"></div>
+<div class="form-group"><label>Parol</label><input type="password" name="password" required placeholder="••••••••" minlength="6"></div>
+<button type="submit" class="btn-primary">Ro'yxatdan o'tish</button>
+</form>
+<div class="auth-link">Hisobingiz bormi? <a href="/auth/login">Kiring</a></div>
+</div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Foydalanuvchilar | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<h3>Admin Panel</h3>
+<a href="/admin">🏠 Bosh sahifa</a>
+<a href="/admin/movies">🎬 Kinolar</a>
+<a href="/admin/movies/add">➕ Kino qo'shish</a>
+<a href="/admin/users" class="active">👥 Foydalanuvchilar</a>
+<a href="/">🌐 Saytga qaytish</a>
+</aside>
+<div class="admin-content">
+<h1 style="margin-bottom:24px">Foydalanuvchilar</h1>
+<table class="admin-table">
+<thead><tr><th>Username</th><th>Email</th><th>Role</th><th>Holati</th><th>Sana</th><th>Amallar</th></tr></thead>
+<tbody>
+<% users.forEach(u => { %>
+<tr>
+<td><%= u.username %></td>
+<td><%= u.email %></td>
+<td><%= u.role %></td>
+<td><span style="color:<%= u.isBlocked ? '#ef4444' : '#22c55e' %>"><%= u.isBlocked ? 'Bloklangan' : 'Faol' %></span></td>
+<td><%= new Date(u.createdAt).toLocaleDateString('uz-UZ') %></td>
+<td>
+<form method="POST" action="/admin/users/block/<%= u._id %>" style="display:inline">
+<button type="submit" class="btn-edit"><%= u.isBlocked ? 'Blokdan chiqarish' : 'Bloklash' %></button>
+</form>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

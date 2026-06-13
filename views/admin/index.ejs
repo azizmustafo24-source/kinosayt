@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<title>Admin Panel | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<h3>Admin Panel</h3>
+<a href="/admin" class="active">🏠 Bosh sahifa</a>
+<a href="/admin/movies">🎬 Kinolar</a>
+<a href="/admin/movies/add">➕ Kino qo'shish</a>
+<a href="/admin/users">👥 Foydalanuvchilar</a>
+<a href="/">🌐 Saytga qaytish</a>
+</aside>
+<div class="admin-content">
+<h1 style="margin-bottom:24px">Admin Panel</h1>
+<div class="admin-stats">
+<div class="stat-card"><div class="stat-number"><%= totalMovies %></div><div class="stat-label">Jami kinolar</div></div>
+<div class="stat-card"><div class="stat-number"><%= totalUsers %></div><div class="stat-label">Foydalanuvchilar</div></div>
+<div class="stat-card"><div class="stat-number"><%= totalComments %></div><div class="stat-label">Izohlar</div></div>
+</div>
+<h2 style="margin-bottom:16px">So'nggi kinolar</h2>
+<table class="admin-table">
+<thead><tr><th>Nomi</th><th>Kategoriya</th><th>Yil</th><th>Ko'rishlar</th><th>Amallar</th></tr></thead>
+<tbody>
+<% latestMovies.forEach(movie => { %>
+<tr>
+<td><%= movie.title %></td>
+<td><%= movie.category %></td>
+<td><%= movie.year || '-' %></td>
+<td><%= movie.views %></td>
+<td>
+<a href="/admin/movies/edit/<%= movie._id %>" class="btn-edit">Tahrirlash</a>
+<form method="POST" action="/admin/movies/delete/<%= movie._id %>" style="display:inline">
+<button type="submit" class="btn-delete" onclick="return confirm('O\'chirishni tasdiqlaysizmi?')">O'chirish</button>
+</form>
+</td>
+</tr>
+<% }) %>
+</tbody>
+</table>
+</div>
+</div>
+</body>
+</html>

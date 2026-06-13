@@ -1,0 +1,33 @@
+<div class="movie-card">
+  <a href="/movie/<%= movie.slug %>">
+    <div class="movie-poster">
+      <img src="<%= movie.poster || '/images/no-poster.jpg' %>" alt="<%= movie.title %>" loading="lazy">
+      <div class="movie-overlay">
+        <div class="play-btn">▶</div>
+      </div>
+      <div class="movie-qualities">
+        <% if (movie.videos && movie.videos.length > 0) { %>
+          <% movie.videos.forEach(v => { %>
+            <span class="quality-badge <%= v.quality === '1080p' ? 'q1080' : v.quality === '720p' ? 'q720' : v.quality === '480p' ? 'q480' : 'qts' %>"><%= v.quality %></span>
+          <% }) %>
+        <% } %>
+      </div>
+      <% if (movie.views > 0) { %>
+        <div class="movie-likes">+<%= movie.views %></div>
+      <% } %>
+      <% if (movie.rating) { %>
+        <div class="movie-rating">⭐ <%= movie.rating %></div>
+      <% } %>
+      <% if (movie.isSerial) { %>
+        <div class="movie-badge">Serial</div>
+      <% } %>
+    </div>
+    <div class="movie-info">
+      <div class="movie-title"><%= movie.title %></div>
+      <div class="movie-meta">
+        <span class="movie-year"><%= movie.year || '' %></span>
+        <% if (movie.category) { %><span class="movie-cat"><%= movie.category.replace(/_/g,' ') %></span><% } %>
+      </div>
+    </div>
+  </a>
+</div>

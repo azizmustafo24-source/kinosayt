@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+<%- include('partials/navbar') %>
+<div class="main-content">
+<div class="movie-detail">
+
+<div class="movie-detail-hero">
+  <div class="movie-detail-bg" style="background-image: url('<%= movie.poster %>')"></div>
+  <div class="movie-detail-inner">
+    <div class="detail-poster">
+      <img src="<%= movie.poster || '/images/no-poster.jpg' %>" alt="<%= movie.title %>">
+    </div>
+    <div class="detail-info">
+      <div class="detail-category"><%= movie.category ? movie.category.replace(/_/g,' ').toUpperCase() : '' %></div>
+      <h1><%= movie.title %></h1>
+      <div class="detail-meta">
+        <% if (movie.year) { %><div class="meta-item">📅 <span><%= movie.year %></span></div><% } %>
+        <% if (movie.rating) { %><div class="meta-item">⭐ <span><%= movie.rating %></span></div><% } %>
+        <% if (movie.duration) { %><div class="meta-item">⏱ <span><%= movie.duration %></span></div><% } %>
+        <% if (movie.country) { %><div class="meta-item">🌍 <span><%= movie.country %></span></div><% } %>
+        <div class="meta-item">👁 <span><%= movie.views %></span></div>
+      </div>
+      <% if (movie.genres && movie.genres.length > 0) { %>
+      <div class="detail-genres">
+        <% movie.genres.forEach(g => { %><span class="genre-tag"><%= g %></span><% }) %>
+      </div>
+      <% } %>
+      <p class="detail-desc"><%= movie.description %></p>
+      <div class="detail-actions">
+        <% if (movie.videos && movie.videos.length > 0) { %>
+        <button class="btn-play" onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">▶ Tomosha qilish</button>
+        <% } %>
+        <% if (movie.trailer) { %>
+        <button class="btn-trailer" onclick="document.getElementById('player').scrollIntoView({behavior:'smooth'})">🎬 Treyler</button>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<% if (movie.videos && movie.videos.length > 0) { %>
+<div class="player-section" id="player">
+  <div class="player-header">
+    <h3>▶ Video tomosha qilish</h3>
+    <div class="quality-btns">
+      <% movie.videos.forEach((video, i) => { %>
+      <button class="quality-btn <%= i === 0 ? 'active' : '' %>" onclick="playVideo('<%= video.url %>', this)"><%= video.quality %></button>
+      <% }) %>
+    </div>
+  </div>
+  <div class="video-wrapper">
+    <iframe id="videoPlayer" src="<%= movie.videos[0].url %>" allowfullscreen allow="autoplay; fullscreen"></iframe>
+  </div>
+</div>
+<% } else if (movie.trailer) { %>
+<div class="player-section" id="player">
+  <div class="player-header"><h3>🎬 Treyler</h3></div>
+  <div class="video-wrapper">
+    <iframe src="<%= movie.trailer %>" allowfullscreen></iframe>
+  </div>
+</div>
+<% } %>
+
+<div class="comments-section">
+  <h3>💬 Izohlar (<%= comments.length %>)</h3>
+  <% if (user) { %>
+  <form class="comment-form" method="POST" action="/movie/<%= movie.slug %>/comment">
+    <textarea name="text" placeholder="Fikringizni yozing..." required></textarea>
+    <button type="submit" class="btn-comment">Yuborish</button>
+  </form>
+  <% } else { %>
+  <p style="color:var(--text2);margin-bottom:16px;font-size:13px">
+    Izoh qoldirish uchun <a href="/auth/login" style="color:var(--accent);font-weight:600">kiring</a>
+  </p>
+  <% } %>
+  <div class="comment-list">
+    <% comments.forEach(comment => { %>
+    <div class="comment-item">
+      <div class="comment-avatar"><%= comment.user ? comment.user.username[0].toUpperCase() : 'U' %></div>
+      <div class="comment-body">
+        <div class="comment-user"><%= comment.user ? comment.user.username : 'Foydalanuvchi' %></div>
+        <div class="comment-text"><%= comment.text %></div>
+        <div class="comment-date"><%= new Date(comment.createdAt).toLocaleDateString('uz-UZ') %></div>
+      </div>
+    </div>
+    <% }) %>
+    <% if (comments.length === 0) { %>
+    <p style="color:var(--text3);font-size:13px;text-align:center;padding:20px 0">Hozircha izoh yo'q. Birinchi bo'ling!</p>
+    <% } %>
+  </div>
+</div>
+
+<% if (related.length > 0) { %>
+<div class="related-section">
+  <h3>O'xshash kinolar</h3>
+  <div class="movies-grid">
+    <% related.forEach(movie => { %><%- include('partials/movie-card', { movie }) %><% }) %>
+  </div>
+</div>
+<% } %>
+
+</div>
+<%- include('partials/footer') %>
+</div>
+</div>
+
+<script>
+function playVideo(url, btn) {
+  document.getElementById('videoPlayer').src = url;
+  document.querySelectorAll('.quality-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+</script>
+</body>
+</html>

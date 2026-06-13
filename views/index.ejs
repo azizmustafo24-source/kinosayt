@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+  <%- include('partials/navbar') %>
+  <div class="main-content">
+
+
+    <% const heroMovies = [...latestMovies, ...latestSerials].slice(0, 6); %>
+    <% if (heroMovies.length > 0) { %>
+    <div class="hero-slider">
+      <button class="slider-btn prev" onclick="moveSlider(-1)">&#8249;</button>
+      <div class="slider-track" id="sliderTrack">
+        <% heroMovies.forEach((movie, i) => { %>
+        <div class="slider-item <%= i === 1 ? 'center' : '' %>">
+          <img src="<%= movie.poster || '/images/no-poster.jpg' %>" alt="<%= movie.title %>">
+          <div class="slider-item-overlay"></div>
+          <div class="slider-item-content">
+            <div class="slider-badges">
+              <% if (movie.genres && movie.genres[0]) { %><span class="slider-badge genre"><%= movie.genres[0] %></span><% } %>
+              <% if (movie.year) { %><span class="slider-badge year"><%= movie.year %></span><% } %>
+              <% if (movie.views > 0) { %><span class="slider-badge likes">+<%= movie.views %></span><% } %>
+            </div>
+            <div class="slider-title"><%= movie.title %></div>
+            <a href="/movie/<%= movie.slug %>" class="slider-watch-btn">▶ Tomosha qilish</a>
+          </div>
+        </div>
+        <% }) %>
+      </div>
+      <button class="slider-btn next" onclick="moveSlider(1)">&#8250;</button>
+      <div class="slider-dots" id="sliderDots">
+        <% heroMovies.forEach((m, i) => { %>
+        <button class="slider-dot <%= i === 0 ? 'active' : '' %>" onclick="goSlide(<%= i %>)"></button>
+        <% }) %>
+      </div>
+    </div>
+    <% } %>
+
+    <div class="years-section">
+      <div class="years-title">Yillar</div>
+      <div class="years-list">
+        <% [2026,2025,2024,2023,2022,2021,2020,2019,2018,2017,2016,2015,2014,2013,2012,2011,2010].forEach(y => { %>
+        <a href="/xfsearch/year/<%= y %>" class="year-btn"><%= y %></a>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="genres-section">
+      <div class="section-header">
+        <div class="section-title">Janrlar</div>
+      </div>
+      <div class="genres-grid">
+        <a href="/xfsearch/genre/jangari" class="genre-item"><div class="genre-icon">⚔️</div><div class="genre-name">Jangari</div></a>
+        <a href="/xfsearch/genre/komediya" class="genre-item"><div class="genre-icon">😄</div><div class="genre-name">Komediya</div></a>
+        <a href="/xfsearch/genre/fantastika" class="genre-item"><div class="genre-icon">🌍</div><div class="genre-name">Fantastika</div></a>
+        <a href="/xfsearch/genre/triller" class="genre-item"><div class="genre-icon">👁️</div><div class="genre-name">Triller</div></a>
+        <a href="/xfsearch/genre/drama" class="genre-item"><div class="genre-icon">🎭</div><div class="genre-name">Drama</div></a>
+        <a href="/xfsearch/genre/qorqinchli" class="genre-item"><div class="genre-icon">👻</div><div class="genre-name">Qo'rqinchli</div></a>
+        <a href="/xfsearch/genre/melodrama" class="genre-item"><div class="genre-icon">❤️</div><div class="genre-name">Melodrama</div></a>
+        <a href="/xfsearch/genre/detektiv" class="genre-item"><div class="genre-icon">🔍</div><div class="genre-name">Detektiv</div></a>
+        <a href="/xfsearch/genre/multfilm" class="genre-item"><div class="genre-icon">🎬</div><div class="genre-name">Multfilm</div></a>
+        <a href="/xfsearch/genre/hujjatli" class="genre-item"><div class="genre-icon">📽️</div><div class="genre-name">Hujjatli</div></a>
+        <a href="/xfsearch/genre/tarixiy" class="genre-item"><div class="genre-icon">🏛️</div><div class="genre-name">Tarixiy</div></a>
+        <a href="/xfsearch/genre/sarguzasht" class="genre-item"><div class="genre-icon">🗺️</div><div class="genre-name">Sarguzasht</div></a>
+        <a href="/xfsearch/genre/jinoyat" class="genre-item"><div class="genre-icon">🔫</div><div class="genre-name">Jinoyat</div></a>
+        <a href="/xfsearch/genre/biografiya" class="genre-item"><div class="genre-icon">📖</div><div class="genre-name">Biografiya</div></a>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Eng Yangilari</div>
+        <a href="/films/tarjima_kinolar" class="section-more">Barchasi →</a>
+      </div>
+      <div class="movies-grid">
+        <% latestMovies.forEach(movie => { %>
+          <%- include('partials/movie-card', { movie }) %>
+        <% }) %>
+        <% if (latestMovies.length === 0) { %>
+          <p class="empty-msg">Hozircha kino yo'q</p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="section" style="background:var(--bg2);padding-top:24px;padding-bottom:24px;margin:0 -24px;padding-left:24px;padding-right:24px;">
+      <div class="section-header">
+        <div class="section-title">Seriallar</div>
+        <a href="/films/seriallar" class="section-more">Barchasi →</a>
+      </div>
+      <div class="movies-grid">
+        <% latestSerials.forEach(movie => { %>
+          <%- include('partials/movie-card', { movie }) %>
+        <% }) %>
+        <% if (latestSerials.length === 0) { %>
+          <p class="empty-msg">Hozircha serial yo'q</p>
+        <% } %>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-header">
+        <div class="section-title">Mashhur kinolar</div>
+        <a href="/films/tarjima_kinolar" class="section-more">Barchasi →</a>
+      </div>
+      <div class="movies-grid">
+        <% popularMovies.forEach(movie => { %>
+          <%- include('partials/movie-card', { movie }) %>
+        <% }) %>
+        <% if (popularMovies.length === 0) { %>
+          <p class="empty-msg">Hozircha kino yo'q</p>
+        <% } %>
+      </div>
+    </div>
+
+    <%- include('partials/footer') %>
+  </div>
+</div>
+
+<script>
+let sliderPos = 0;
+const track = document.getElementById('sliderTrack');
+const items = track ? track.children : [];
+const dots = document.querySelectorAll('.slider-dot');
+const total = items.length;
+
+function updateSlider() {
+  if (!track) return;
+  const w = items[0] ? items[0].offsetWidth + 16 : 0;
+  track.style.transform = 'translateX(-' + (sliderPos * w) + 'px)';
+  Array.from(items).forEach((el, i) => {
+    el.classList.toggle('center', i === sliderPos + 1);
+  });
+  dots.forEach((d, i) => d.classList.toggle('active', i === sliderPos));
+}
+
+function moveSlider(dir) {
+  sliderPos = Math.max(0, Math.min(total - 3, sliderPos + dir));
+  updateSlider();
+}
+
+function goSlide(n) {
+  sliderPos = Math.max(0, Math.min(total - 3, n));
+  updateSlider();
+}
+
+if (total > 0) setInterval(() => moveSlider(sliderPos >= total - 3 ? -(total-3) : 1), 5000);
+</script>
+
+</body>
+</html>`, 'utf8');
+
+console.log('index.ejs saqlandi!');

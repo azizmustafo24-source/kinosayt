@@ -1,0 +1,153 @@
+<aside class="sidebar">
+  <div class="sidebar-logo">
+    <a href="/"><span class="logo-arrow">▶</span> KINOSAYT</a>
+  </div>
+  <nav class="sidebar-nav">
+    <a href="/" class="sidebar-item"><span class="s-icon">🏠</span> Bosh Sahifa</a>
+    <a href="/favorites" class="sidebar-item"><span class="s-icon">❤️</span> Sevimlilar</a>
+    <div class="sidebar-section">BO'LIMLAR</div>
+    <button class="sidebar-toggle" onclick="toggleMenu(this)">
+      <span><span class="s-icon">☰</span> Bo'limlar</span>
+      <span class="arrow">▼</span>
+    </button>
+    <div class="sidebar-submenu">
+      <a href="/films/tarjima_kinolar" class="sidebar-item">Tarjima kinolar</a>
+      <a href="/films/xorij_kinolar" class="sidebar-item">Xorij kinolar</a>
+      <a href="/films/rus_kinolar" class="sidebar-item">Rus kinolar</a>
+      <a href="/films/seriallar" class="sidebar-item">Seriallar</a>
+      <a href="/films/multfilmlar" class="sidebar-item">Multfilmlar</a>
+      <a href="/films/uzbek_kinolar" class="sidebar-item">O'zbek kinolar</a>
+    </div>
+    <a href="/lastnews" class="sidebar-item"><span class="s-icon">⭐</span> Premyeralar</a>
+    <a href="/films/onlayn_tv" class="sidebar-item"><span class="s-icon">📺</span> Onlayn TV</a>
+    <div class="sidebar-section">HISOB</div>
+    <% if (user) { %>
+      <% if (user.role === 'admin') { %>
+        <a href="/admin" class="sidebar-item"><span class="s-icon">⚙️</span> Admin panel</a>
+      <% } %>
+      <a href="/auth/logout" class="sidebar-item"><span class="s-icon">🚪</span> Chiqish</a>
+    <% } else { %>
+      <a href="/auth/login" class="sidebar-item"><span class="s-icon">🔑</span> Kirish</a>
+      <a href="/auth/register" class="sidebar-item"><span class="s-icon">👤</span> Ro'yxatdan o'tish</a>
+    <% } %>
+  </nav>
+  <div class="sidebar-bottom">
+    <button class="sidebar-theme-btn" onclick="toggleTheme()">
+      <span>🌙</span> Kunduzgi ko'rinish
+    </button>
+    <a href="https://t.me/kinosayt" class="sidebar-item" style="padding:8px 0;border-left:none">
+      <span class="s-icon">✈️</span> Bog'lanish
+    </a>
+  </div>
+</aside>
+
+<!-- Fixed qidiruv topbar -->
+<div id="mainTopbar" style="
+  position: fixed;
+  top: 0;
+  left: 220px;
+  right: 0;
+  height: 56px;
+  background: #13181f;
+  border-bottom: 1px solid #21262d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 24px;
+  gap: 12px;
+  z-index: 9999;
+">
+  <div style="position:relative;flex:1;max-width:600px;">
+    <span style="position:absolute;left:14px;top:50%;transform:translateY(-50%);color:#6e7681;font-size:14px;">🔍</span>
+    <input 
+      type="text" 
+      id="searchInput" 
+      placeholder="Qidiruv uchun yozing, masalan Flash..."
+      autocomplete="off"
+      style="
+        width:100%;
+        background:#1a2030;
+        border:1px solid #21262d;
+        border-radius:24px;
+        padding:9px 16px 9px 40px;
+        color:#e6edf3;
+        font-size:13px;
+        outline:none;
+      "
+    >
+    <div id="searchResults" style="
+      position:absolute;
+      top:calc(100% + 6px);
+      left:0;
+      right:0;
+      background:#13181f;
+      border:1px solid #21262d;
+      border-radius:10px;
+      display:none;
+      z-index:99999;
+      max-height:400px;
+      overflow-y:auto;
+      box-shadow:0 12px 40px rgba(0,0,0,0.95);
+    "></div>
+  </div>
+  <button style="
+    width:38px;height:38px;
+    background:#1a2030;
+    border:1px solid #21262d;
+    border-radius:8px;
+    color:#8b949e;
+    font-size:16px;
+    cursor:pointer;
+    display:flex;align-items:center;justify-content:center;
+    flex-shrink:0;
+  ">⚙️</button>
+</div>
+
+<script>
+function toggleMenu(btn) {
+  btn.classList.toggle('open');
+  btn.nextElementSibling.classList.toggle('open');
+}
+
+const searchInput = document.getElementById('searchInput');
+const searchResults = document.getElementById('searchResults');
+
+if (searchInput) {
+  searchInput.addEventListener('input', async () => {
+    const q = searchInput.value.trim();
+    if (q.length < 2) {
+      searchResults.style.display = 'none';
+      return;
+    }
+    try {
+      const res = await fetch('/api/search?q=' + encodeURIComponent(q));
+      const movies = await res.json();
+      if (!movies.length) { searchResults.style.display = 'none'; return; }
+      searchResults.innerHTML = movies.map(m => `
+        <a href="/movie/${m.slug}" style="display:flex;align-items:center;gap:12px;padding:10px 14px;border-bottom:1px solid #21262d;text-decoration:none;color:#e6edf3;transition:background 0.2s;" onmouseover="this.style.background='#1a2030'" onmouseout="this.style.background='transparent'">
+          <img src="${m.poster || '/images/no-poster.jpg'}" style="width:36px;height:50px;object-fit:cover;border-radius:4px;flex-shrink:0;">
+          <div>
+            <div style="font-size:13px;font-weight:500;">${m.title}</div>
+            <div style="font-size:11px;color:#6e7681;margin-top:2px;">${m.year || ''}</div>
+          </div>
+        </a>
+      `).join('');
+      searchResults.style.display = 'block';
+    } catch(e) {}
+  });
+
+  searchInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && searchInput.value.trim()) {
+      window.location.href = '/search?q=' + encodeURIComponent(searchInput.value);
+    }
+  });
+
+  document.addEventListener('click', e => {
+    if (!e.target.closest('#mainTopbar')) {
+      searchResults.style.display = 'none';
+    }
+  });
+}
+
+function toggleTheme() {}
+</script>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title><%= title %> | KinoSayt</title>
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="layout">
+<%- include('partials/navbar') %>
+<div class="main-content">
+<div class="catalog-page">
+<div class="breadcrumb">
+<a href="/">Bosh sahifa</a> › <span><%= category.replace(/_/g,' ') %></span>
+</div>
+<div class="catalog-header">
+<h1><%= category.replace(/_/g,' ').toUpperCase() %> <span class="catalog-count"><%= movies.length %> ta</span></h1>
+</div>
+<div class="movies-grid">
+<% movies.forEach(movie => { %>
+<%- include('partials/movie-card', { movie }) %>
+<% }) %>
+<% if (movies.length === 0) { %>
+<p class="empty-msg">Hozircha kino yo'q</p>
+<% } %>
+</div>
+<% if (totalPages > 1) { %>
+<div class="pagination">
+<% if (currentPage > 1) { %><a href="?page=<%= currentPage-1 %>">← Oldingi</a><% } %>
+<% for(let i=1; i<=totalPages; i++){ %>
+<% if(i===currentPage){ %><span class="active"><%= i %></span><% }else{ %><a href="?page=<%= i %>"><%= i %></a><% } %>
+<% } %>
+<% if (currentPage < totalPages) { %><a href="?page=<%= currentPage+1 %>">Keyingi →</a><% } %>
+</div>
+<% } %>
+</div>
+<%- include('partials/footer') %>
+</div>
+</div>
+</body>
+</html>
